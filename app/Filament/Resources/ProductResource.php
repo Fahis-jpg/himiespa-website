@@ -15,7 +15,7 @@ class ProductResource extends Resource
     protected static ?string $model = Product::class;
     protected static ?string $navigationLabel = 'Official Store';
     protected static ?string $modelLabel = 'Produk';
-    protected static ?string $pluralModelLabel = 'Official Store';
+    protected static ?string $pluralModelLabel = 'Daftar Produk';
     protected static ?string $navigationGroup = 'Layanan & Usaha';
 
     public static function form(Form $form): Form
