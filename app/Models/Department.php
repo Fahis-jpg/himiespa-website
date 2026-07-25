@@ -2,17 +2,32 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Department extends Model
 {
-    public function executives()
+    use HasFactory;
+
+    protected $guarded = [];
+
+    // Relasi ke Kabinet
+    public function cabinetPeriod(): BelongsTo
     {
-        return $this->hasMany(Executive::class);
+        return $this->belongsTo(CabinetPeriod::class);
     }
 
-    public function programs()
+    // Relasi mengambil Induk Bidang (Parent)
+    public function parent(): BelongsTo
     {
-        return $this->hasMany(Program::class);
+        return $this->belongsTo(Department::class, 'parent_id');
+    }
+
+    // Relasi mengambil daftar Divisi di bawah Bidang ini (Children)
+    public function children(): HasMany
+    {
+        return $this->hasMany(Department::class, 'parent_id');
     }
 }

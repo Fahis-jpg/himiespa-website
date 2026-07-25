@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('cabinet_periods', function (Blueprint $table) {
             $table->id();
             $table->string('cabinet_name');
-            $table->year('year');
+            $table->string('year', 10);
             $table->boolean('is_active')->default(false);
             $table->timestamps();
         });

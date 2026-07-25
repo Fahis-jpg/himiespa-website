@@ -11,10 +11,14 @@ return new class extends Migration
     {
         Schema::create('departments', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('cabinet_period_id')->constrained()->cascadeOnDelete();
             $table->string('name');
-            $table->string('slug')->unique();
+            $table->foreignId('parent_id')
+                ->nullable()
+                ->constrained('departments')
+                ->nullOnDelete();
+
             $table->text('description')->nullable();
-            $table->string('logo')->nullable();
             $table->timestamps();
         });
     }
