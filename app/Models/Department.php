@@ -30,4 +30,9 @@ class Department extends Model
     {
         return $this->hasMany(Department::class, 'parent_id');
     }
+
+    public function executives(): HasMany
+    {
+        return $this->hasMany(Executive::class);
+    }
 }

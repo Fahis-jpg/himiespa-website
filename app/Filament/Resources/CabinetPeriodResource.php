@@ -40,6 +40,9 @@ class CabinetPeriodResource extends Resource
                     ->disk('public')
                     ->directory('cabinets/logos')
                     ->maxSize(2048),
+                Forms\Components\RichEditor::make('logo_philosophy')
+                    ->label('Filosofi Logo')
+                    ->columnSpanFull(),
                 Forms\Components\FileUpload::make('photo')
                     ->label('Foto Kabinet')
                     ->image()

@@ -67,10 +67,6 @@ class ManageOrganizationProfile extends Page implements HasForms
                         Forms\Components\TextInput::make('item')->label('Poin Misi')->required(),
                     ])
                     ->columnSpanFull(),
-
-                Forms\Components\RichEditor::make('logo_philosophy')
-                    ->label('Filosofi Logo')
-                    ->columnSpanFull(),
             ])
             ->statePath('data');
     }
