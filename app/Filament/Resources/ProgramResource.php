@@ -20,9 +20,9 @@ class ProgramResource extends Resource
 
     protected static ?string $navigationGroup = 'Manajemen Organisasi';
     protected static ?string $navigationIcon = 'heroicon-o-briefcase';
-    protected static ?string $navigationLabel = 'Program Kerja';
-    protected static ?string $modelLabel = 'Program Kerja';
-    protected static ?string $pluralModelLabel = 'Daftar Program Kerja Kabinet';
+    protected static ?string $navigationLabel = 'Proker dan Agenda';
+    protected static ?string $modelLabel = 'Proker dan Agenda';
+    protected static ?string $pluralModelLabel = 'Daftar Proker dan Agenda Kabinet';
 
     public static function form(Form $form): Form
     {
@@ -39,7 +39,7 @@ class ProgramResource extends Resource
                     ->required(),
 
                 Forms\Components\TextInput::make('title')
-                    ->label('Nama Program')
+                    ->label('Nama Proker atau Agenda')
                     ->required()
                     ->live(onBlur: true)
                     ->afterStateUpdated(fn($state, callable $set) => $set('slug', Str::slug($state))),
@@ -50,9 +50,8 @@ class ProgramResource extends Resource
 
                 Forms\Components\Select::make('status')
                     ->options([
-                        'planned' => 'Rencana',
-                        'ongoing' => 'Berjalan',
-                        'completed' => 'Selesai',
+                        'program_kerja' => 'Program Kerja',
+                        'agenda' => 'Agenda',
                     ])
                     ->default('planned')
                     ->required(),

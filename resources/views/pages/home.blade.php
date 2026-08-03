@@ -23,10 +23,8 @@ $slideshowUrls[] = asset('images/foto-pengurus-bersama.jpg');
 }
 @endphp
 
-<!-- 1. HERO SECTION WITH DYNAMIC SLIDESHOW -->
 <section id="beranda" class="relative bg-himiespa-navyDark text-white py-16 px-4 overflow-hidden min-h-[600px] flex items-center">
 
-    <!-- Alpine.js Auto Slideshow Background -->
     <div x-data="{ 
             active: 0, 
             images: {{ json_encode($slideshowUrls) }} 
@@ -48,12 +46,10 @@ $slideshowUrls[] = asset('images/foto-pengurus-bersama.jpg');
         </template>
     </div>
 
-    <!-- Black/Navy Overlay Tipis (Menjaga Keterbacaan Teks tanpa Menutupi Foto) -->
     <div class="absolute inset-0 bg-himiespa-navyDark/75 z-0 pointer-events-none"></div>
 
-    <!-- Konten Hero (Teks Profil & Visi Misi) -->
     <div class="relative z-10 max-w-7xl mx-auto w-full">
-        <!-- Teks & Card Visi Misi tetap sama... -->
+
         <div class="text-center max-w-3xl mx-auto mb-12">
             <span class="bg-himiespa-pink text-white text-xs uppercase px-4 py-1.5 rounded-full font-semibold tracking-wider shadow-md">
                 Himpunan Mahasiswa Ilmu Ekonomi Studi Pembangunan
@@ -66,7 +62,6 @@ $slideshowUrls[] = asset('images/foto-pengurus-bersama.jpg');
             </p>
         </div>
 
-        <!-- Card Visi & Misi -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto mt-8">
             <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/15 shadow-xl">
                 <div class="flex items-center gap-3 mb-3">
@@ -108,10 +103,9 @@ $slideshowUrls[] = asset('images/foto-pengurus-bersama.jpg');
     </div>
 </section>
 
-<!-- 2. SEKSI KABINET & FILOSOFI LOGO -->
 <section id="profil" class="w-full bg-white py-20 md:py-24 px-4 border-t border-gray-100">
     <div class="max-w-7xl mx-auto">
-        <!-- Header Seksi -->
+
         <div class="text-center max-w-2xl mx-auto mb-16">
             <span class="text-himiespa-pink font-bold text-sm uppercase tracking-wider bg-pink-50 px-3 py-1 rounded-full">
                 Kepengurusan
@@ -124,9 +118,8 @@ $slideshowUrls[] = asset('images/foto-pengurus-bersama.jpg');
             </p>
         </div>
 
-        <!-- Grid Content (Logo & Filosofi) -->
         <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
-            <!-- Logo Kabinet -->
+
             <div class="md:col-span-5 flex justify-center">
                 <div class="relative group w-full max-w-md">
                     <div class="absolute -inset-1 bg-gradient-to-r from-himiespa-pink to-himiespa-navy rounded-3xl blur opacity-25 group-hover:opacity-50 transition duration-300"></div>
@@ -140,7 +133,6 @@ $slideshowUrls[] = asset('images/foto-pengurus-bersama.jpg');
                 </div>
             </div>
 
-            <!-- Filosofi Logo & Penjelasan -->
             <div class="md:col-span-7 space-y-6">
                 <div class="border-l-4 border-himiespa-pink pl-4">
                     <h3 class="text-2xl font-bold text-himiespa-navy">Filosofi Logo & Makna</h3>
@@ -168,11 +160,10 @@ $slideshowUrls[] = asset('images/foto-pengurus-bersama.jpg');
     </div>
 </section>
 
-<!-- STRUKTUR BIDANG & DIVISI (REKOMENDASI 1) -->
 @if(isset($departments) && $departments->count() > 0)
 <section class="bg-gray-50/80 py-20 px-4 border-t border-gray-100">
     <div class="max-w-7xl mx-auto">
-        <!-- Header -->
+
         <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-4">
             <div>
                 <span class="text-himiespa-pink font-bold text-xs uppercase tracking-widest bg-pink-50 px-3 py-1 rounded-full border border-pink-100">
@@ -189,16 +180,14 @@ $slideshowUrls[] = asset('images/foto-pengurus-bersama.jpg');
             </a>
         </div>
 
-        <!-- Grid Layout -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             @foreach($departments as $index => $dept)
             <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between relative overflow-hidden group">
 
-                <!-- Hiasan Top Accent Line -->
                 <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-himiespa-pink to-himiespa-navy group-hover:h-2 transition-all"></div>
 
                 <div>
-                    <!-- Header Card: Nomor/Badge & Nama Bidang -->
+
                     <div class="flex items-center justify-between mb-4 pt-2">
                         <span class="w-10 h-10 rounded-xl bg-pink-50 text-himiespa-pink font-extrabold flex items-center justify-center text-sm group-hover:bg-himiespa-pink group-hover:text-white transition-colors">
                             0{{ $index + 1 }}
@@ -220,7 +209,6 @@ $slideshowUrls[] = asset('images/foto-pengurus-bersama.jpg');
                     </p>
                 </div>
 
-                <!-- Bagian Bawah: Daftar Sub-Divisi berbentuk Pills / Badges -->
                 <div class="pt-4 border-t border-gray-100">
                     @if($dept->children && $dept->children->count() > 0)
                     <div class="flex flex-wrap gap-1.5">
@@ -242,13 +230,10 @@ $slideshowUrls[] = asset('images/foto-pengurus-bersama.jpg');
 </section>
 @endif
 
-
-<!-- BERITA & KEGIATAN TERBARU -->
 <section id="informasi" class="max-w-7xl mx-auto px-4 py-16 border-t border-gray-200">
     <div class="flex justify-between items-end mb-8">
         <div>
-            <h2 class="text-3xl font-bold text-himiespa-navy">Informasi & Kegiatan</h2>
-            <p class="text-gray-500 text-sm mt-1">Kabar dan artikel kegiatan terbaru Himiespa</p>
+            <h2 class="text-3xl font-bold text-himiespa-navy">Kabar HIMIESPA</h2>
         </div>
         <a href="{{ route('posts.index') }}" class="text-himiespa-pink font-semibold hover:underline text-sm">Lihat Semua &rarr;</a>
     </div>
@@ -276,12 +261,11 @@ $slideshowUrls[] = asset('images/foto-pengurus-bersama.jpg');
             </div>
         </div>
         @empty
-        <div class="col-span-3 text-center py-8 text-gray-500">Belum ada informasi terbaru.</div>
+        <div class="col-span-3 text-center py-8 text-gray-500">Belum ada kabar terbaru.</div>
         @endforelse
     </div>
 </section>
 
-<!-- FORM FEEDBACK & PESAN -->
 <section id="feedback" class="bg-gray-100 py-16 px-4">
     <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-xl p-8 border-t-4 border-himiespa-pink">
         <h2 class="text-2xl font-bold text-himiespa-navy text-center mb-2">Kirim Pesan & Feedback</h2>
@@ -308,7 +292,6 @@ $slideshowUrls[] = asset('images/foto-pengurus-bersama.jpg');
                 </div>
             </div>
 
-            <!-- FIELD SUBJEK BARU -->
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">Subjek / Topik</label>
                 <input type="text" name="subject" value="{{ old('subject') }}" placeholder="Contoh: Pertanyaan Proker / Kerjasama" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-himiespa-pink focus:outline-none">
@@ -328,7 +311,6 @@ $slideshowUrls[] = asset('images/foto-pengurus-bersama.jpg');
     </div>
 </section>
 
-<!-- SECTION MEDIA PARTNER & SPONSOR -->
 <section class="py-12 bg-gray-50 border-t border-gray-100 overflow-hidden relative">
 
     <style>
@@ -361,7 +343,6 @@ $slideshowUrls[] = asset('images/foto-pengurus-bersama.jpg');
 
     @if(isset($partners) && $partners->count() > 0)
 
-    {{-- KONDISI 1: Jika Partner Sedikit (<= 4), Tampilkan di TENGAH tanpa marquee --}}
     @if($partners->count() <= 4)
         <div class="flex flex-wrap items-center justify-center gap-8 md:gap-12 max-w-5xl mx-auto px-4 py-2">
         @foreach($partners as $partner)
@@ -377,7 +358,6 @@ $slideshowUrls[] = asset('images/foto-pengurus-bersama.jpg');
         @endforeach
         </div>
 
-        {{-- KONDISI 2: Jika Partner Banyak (> 4), Aktifkan MARQUEE BERJALAN --}}
         @else
         <div class="relative w-full overflow-hidden flex [mask-image:_linear-gradient(to_right,transparent_0,_black_128px,_black_calc(100%-128px),transparent_100%)]">
             <div class="animate-marquee-custom space-x-12 items-center">
@@ -395,7 +375,6 @@ $slideshowUrls[] = asset('images/foto-pengurus-bersama.jpg');
                 </a>
                 @endforeach
 
-                {{-- Loop Set 2 (Duplikasi untuk Seamless Looping) --}}
                 @foreach($partners as $partner)
                 <a href="{{ $partner->website_url ?? '#' }}"
                     target="{{ $partner->website_url ? '_blank' : '_self' }}"

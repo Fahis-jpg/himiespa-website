@@ -20,9 +20,9 @@ class PostCategoryResource extends Resource
 
     protected static ?string $navigationGroup = 'Pusat Informasi & Kegiatan';
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
-    protected static ?string $navigationLabel = 'Kategori Kegiatan dan Berita';
+    protected static ?string $navigationLabel = 'Kategori Informasi dan Berita';
     protected static ?string $modelLabel = 'Kategori';
-    protected static ?string $pluralModelLabel = 'Daftar Kategori Kegiatan dan Berita';
+    protected static ?string $pluralModelLabel = 'Daftar Kategori Informasi dan Berita';
 
     public static function form(Form $form): Form
     {

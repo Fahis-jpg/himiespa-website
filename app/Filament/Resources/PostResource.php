@@ -20,19 +20,21 @@ class PostResource extends Resource
 
     protected static ?string $navigationGroup = 'Pusat Informasi & Kegiatan';
     protected static ?string $navigationIcon = 'heroicon-o-newspaper';
-    protected static ?string $navigationLabel = 'Kegiatan dan Berita';
+    protected static ?string $navigationLabel = 'Informasi dan Berita';
     protected static ?string $modelLabel = 'Kegiatan';
-    protected static ?string $pluralModelLabel = 'Daftar Kegiatan dan berita';
+    protected static ?string $pluralModelLabel = 'Daftar Informasi dan berita';
 
     public static function form(Form $form): Form
     {
         return $form
             ->schema([
                 Forms\Components\Select::make('post_category_id')
+                    ->label('Kategori')
                     ->relationship('category', 'name')
                     ->required(),
 
                 Forms\Components\TextInput::make('title')
+                    ->label('Judul')
                     ->required()
                     ->live(onBlur: true)
                     ->afterStateUpdated(fn($state, callable $set) => $set('slug', Str::slug($state))),
@@ -42,12 +44,14 @@ class PostResource extends Resource
                     ->readOnly(),
 
                 Forms\Components\FileUpload::make('thumbnail')
+                    ->label('Foto')
                     ->image()
                     ->directory('posts')
                     ->columnSpanFull(),
 
                 // Editor teks kaya (Rich Text) untuk tulisan artikel/opini
                 Forms\Components\RichEditor::make('content')
+                    ->label('Isi konten')
                     ->required()
                     ->columnSpanFull(),
 

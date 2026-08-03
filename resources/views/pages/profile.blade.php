@@ -1,9 +1,9 @@
 @extends('layouts.app')
 
 @section('content')
-<!-- 1. HERO SECTION PROFIL -->
+
 <section class="relative bg-gradient-to-b from-himiespa-navyDark via-himiespa-navy to-gray-900 text-white py-24 px-4 overflow-hidden">
-    <!-- Accent Background Glow -->
+
     <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-himiespa-pink/15 blur-[140px] rounded-full pointer-events-none"></div>
 
     <div class="max-w-4xl mx-auto relative z-10 text-center">
@@ -19,12 +19,11 @@
     </div>
 </section>
 
-<!-- 2. SEJARAH & TENTANG KAMI -->
 <section class="py-20 bg-white px-4">
     <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
         <div class="md:col-span-5 flex justify-center">
             <div class="relative w-64 h-64 md:w-80 md:h-80 bg-gray-50 rounded-3xl p-8 border border-gray-100 shadow-sm flex items-center justify-center">
-                <!-- Logo Himpunan -->
+
                 <img src="{{ isset($organization->logo) ? Storage::url($organization->logo) : asset('images/logo-himiespa.png') }}"
                     alt="Logo Himiespa"
                     class="w-full h-full object-contain filter drop-shadow-md">
@@ -55,7 +54,6 @@
     </div>
 </section>
 
-<!-- 3. VISI & MISI -->
 <section class="py-20 bg-gray-50 px-4">
     <div class="max-w-5xl mx-auto space-y-12">
         <div class="text-center max-w-2xl mx-auto">
@@ -68,7 +66,7 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <!-- Visi Card -->
+
             <div class="md:col-span-1 bg-himiespa-navy text-white rounded-3xl p-8 flex flex-col justify-between relative overflow-hidden">
                 <div class="relative z-10">
                     <span class="inline-block px-3 py-1 bg-white/10 text-himiespa-pink rounded-lg font-bold text-xs tracking-wider uppercase mb-4">
@@ -80,7 +78,6 @@
                 </div>
             </div>
 
-            <!-- Bagian Misi Organisasi -->
             <div class="md:col-span-2 bg-white rounded-3xl p-8 border border-gray-100 shadow-sm">
                 <h3 class="text-lg font-bold text-himiespa-navy mb-4 flex items-center gap-2">
                     <span class="w-3 h-3 bg-himiespa-pink rounded-full"></span>
@@ -128,7 +125,6 @@
     </div>
 </section>
 
-<!-- 4. RIWAYAT KABINET (OPTIONAL) -->
 @if(isset($cabinetHistory) && $cabinetHistory->count() > 0)
 <section class="py-20 bg-white px-4">
     <div class="max-w-5xl mx-auto space-y-10">

@@ -6,23 +6,23 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
+    /**
+     * Run the migrations.
+     */
     public function up(): void
     {
         Schema::table('departments', function (Blueprint $table) {
-            // Menambahkan kolom parent_id yang mereferensikan ke tabel departments itu sendiri
-            $table->foreignId('parent_id')
-                ->nullable()
-                ->after('name')
-                ->constrained('departments')
-                ->nullOnDelete();
+            $table->string('slug')->unique()->after('name')->nullable();
         });
     }
 
+    /**
+     * Reverse the migrations.
+     */
     public function down(): void
     {
         Schema::table('departments', function (Blueprint $table) {
-            $table->dropForeign(['parent_id']);
-            $table->dropColumn('parent_id');
+            //
         });
     }
 };

@@ -2,8 +2,6 @@
 
 @section('content')
 
-
-<!-- HERO SECTION STORE -->
 <section class="relative bg-gradient-to-b from-himiespa-navyDark via-himiespa-navy to-gray-900 text-white py-20 px-4 overflow-hidden">
     <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-himiespa-pink/20 blur-[130px] rounded-full pointer-events-none"></div>
 
@@ -20,7 +18,6 @@
     </div>
 </section>
 
-<!-- KATALOG PRODUK -->
 <section class="py-16 bg-gray-50/60 px-4">
     <div class="max-w-7xl mx-auto">
 
@@ -29,7 +26,7 @@
             @foreach($products as $product)
             <div class="bg-white rounded-2xl md:rounded-3xl p-3 md:p-4 border border-gray-100 shadow-sm hover:shadow-md hover:border-pink-200 transition duration-300 flex flex-col justify-between group">
                 <div>
-                    <!-- Gambar Produk -->
+
                     <div class="relative aspect-square rounded-xl md:rounded-2xl overflow-hidden bg-gray-100 mb-3">
                         <img src="{{ $product->image ? Storage::url($product->image) : asset('images/default-product.jpg') }}"
                             alt="{{ $product->name }}"
@@ -46,7 +43,6 @@
                         @endif
                     </div>
 
-                    <!-- Detail Produk -->
                     <h3 class="font-bold text-himiespa-navy text-sm md:text-base line-clamp-2 group-hover:text-himiespa-pink transition mb-1">
                         {{ $product->name }}
                     </h3>
@@ -59,14 +55,13 @@
                 </div>
 
                 <div>
-                    <!-- Harga -->
+
                     <div class="mb-3">
                         <span class="text-sm md:text-lg font-extrabold text-himiespa-navy">
                             Rp {{ number_format($product->price ?? 0, 0, ',', '.') }}
                         </span>
                     </div>
 
-                    <!-- Tombol Beli Dinamis / Out of Stock -->
                     @if($product->is_available)
                     @php
                     // 1. Cek apakah link diisi di Filament Admin
@@ -109,7 +104,6 @@
             @endforeach
         </div>
 
-        <!-- Pagination -->
         @if(method_exists($products, 'links'))
         <div class="mt-12 flex justify-center">
             {{ $products->links() }}
@@ -117,7 +111,7 @@
         @endif
 
         @else
-        <!-- Empty State -->
+
         <div class="text-center py-20 bg-white rounded-3xl border border-gray-100 shadow-sm max-w-md mx-auto">
             <div class="w-16 h-16 bg-pink-50 text-himiespa-pink rounded-full flex items-center justify-center mx-auto mb-4 font-bold text-2xl">
                 🛍️

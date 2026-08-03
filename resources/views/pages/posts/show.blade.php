@@ -1,23 +1,20 @@
 @extends('layouts.app')
 
 @section('content')
-<!-- 1. HEADER ARTIKEL -->
+
 <section class="relative bg-gradient-to-b from-himiespa-navyDark via-himiespa-navy to-gray-900 text-white pt-24 pb-16 px-4">
     <div class="max-w-4xl mx-auto text-center relative z-10">
 
-        <!-- Breadcrumb / Kategori -->
         <div class="flex items-center justify-center gap-2 mb-4 text-xs font-semibold uppercase tracking-wider">
             <a href="{{ route('posts.index') }}" class="text-gray-400 hover:text-white transition">Informasi</a>
             <span class="text-himiespa-pink">•</span>
             <span class="text-himiespa-pink">{{ $post->category->name ?? 'Berita' }}</span>
         </div>
 
-        <!-- Judul Artikel -->
         <h1 class="text-2xl sm:text-3xl md:text-5xl font-extrabold tracking-tight leading-tight mb-6 text-white">
             {{ $post->title }}
         </h1>
 
-        <!-- Meta Info (Penulis & Tanggal) -->
         <div class="flex items-center justify-center gap-4 text-xs md:text-sm text-gray-300">
             <div class="flex items-center gap-2">
                 <div class="w-7 h-7 rounded-full bg-himiespa-pink flex items-center justify-center text-white font-bold text-xs">
@@ -32,11 +29,9 @@
     </div>
 </section>
 
-<!-- 2. ISEN ARTIKEL / KONTEN UTAMA -->
 <section class="py-12 bg-white px-4">
     <div class="max-w-4xl mx-auto">
 
-        <!-- Thumbnail Utama -->
         @if(isset($post->thumbnail))
         <div class="rounded-3xl overflow-hidden mb-10 shadow-lg border border-gray-100 -mt-20 relative z-20">
             <img src="{{ Storage::url($post->thumbnail) }}"
@@ -45,13 +40,11 @@
         </div>
         @endif
 
-        <!-- Body Artikel (Formatted Output) -->
         <div class="prose prose-lg max-w-none text-gray-700 leading-relaxed space-y-6">
             {{-- Menggunakan unescaped tags jika konten berisi Rich Text / HTML dari Filament RichEditor --}}
             {!! $post->content !!}
         </div>
 
-        <!-- Tombol Bagikan / Kembali -->
         <div class="mt-12 pt-6 border-t border-gray-100 flex items-center justify-between">
             <a href="{{ route('posts.index') }}" class="inline-flex items-center gap-2 text-sm font-bold text-himiespa-navy hover:text-himiespa-pink transition">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -64,7 +57,6 @@
     </div>
 </section>
 
-<!-- 3. REKOMENDASI ARTIKEL TERKAIT -->
 @if(isset($relatedPosts) && $relatedPosts->count() > 0)
 <section class="py-16 bg-gray-50 border-t border-gray-100 px-4">
     <div class="max-w-7xl mx-auto space-y-8">
